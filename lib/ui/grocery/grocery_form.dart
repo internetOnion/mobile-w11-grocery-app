@@ -22,6 +22,7 @@ class _GroceryFormState extends State<GroceryForm> {
   Color get nameMessageColor => isValidName ? Colors.green : Colors.red;
   String get nameMessage =>
       isValidName ? "Valid" : "5 chars min and should contain ronan";
+
   bool get isEditMode => widget.grocery != null;
 
   // handle quantity
@@ -49,8 +50,9 @@ class _GroceryFormState extends State<GroceryForm> {
     // we know that quntityStr is an int for sure since we already validate it
     int quantity = int.parse(quantityStr);
 
-    Grocery g = isEditMode
-        ? widget.grocery!.copyWith(
+    Grocery? existingGrocery = widget.grocery;
+    Grocery g = existingGrocery != null
+        ? existingGrocery.copyWith(
             name: name,
             quantity: quantity,
             category: selectedCat,
@@ -79,17 +81,18 @@ class _GroceryFormState extends State<GroceryForm> {
 
   @override
   void initState() {
-    if (widget.grocery == null) {
+    super.initState();
+
+    final Grocery? grocery = widget.grocery;
+    if (grocery == null) {
       name = "";
       quantityStr = "";
       selectedCat = GroceryCategory.fruit;
     } else {
-      name = widget.grocery!.name;
-      quantityStr = widget.grocery!.quantity.toString();
-      selectedCat = widget.grocery!.category;
+      name = grocery.name;
+      quantityStr = grocery.quantity.toString();
+      selectedCat = grocery.category;
     }
-
-    super.initState();
   }
 
   @override

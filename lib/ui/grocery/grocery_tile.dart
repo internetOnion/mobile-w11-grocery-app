@@ -25,22 +25,18 @@ class GroceryTile extends StatelessWidget {
   final void Function()? onTap;
   final void Function()? onLongPressed;
 
-  Widget get _leading {
-    if (isSelectable) {
-      return Checkbox(
-        value: isSelected,
-        onChanged: (v) {
-          onTap!();
-        },
-      );
-    } else {
-      return Container(
-        decoration: BoxDecoration(color: grocery.category.color),
-        height: 20,
-        width: 20,
-      );
-    }
-  }
+  Widget get _leading => isSelectable
+      ? Checkbox(
+          value: isSelected,
+          onChanged: (v) {
+            onTap!();
+          },
+        )
+      : Container(
+          decoration: BoxDecoration(color: grocery.category.color),
+          height: 20,
+          width: 20,
+        );
 
   @override
   Widget build(BuildContext context) {

@@ -114,6 +114,7 @@ class _GroceryScreenState extends State<GroceryScreen> {
       ),
     ),
     Mode.selection => GroceryTile.selectable(
+      key: ValueKey<String>(grocery.id),
       grocery: grocery,
       onTap: () {
         _toggle(grocery.id);
@@ -128,14 +129,20 @@ class _GroceryScreenState extends State<GroceryScreen> {
       return const Center(child: Text('No items added yet.'));
     }
 
-    return ReorderableListView.builder(
-      onReorderItem: (oldIndex, newIndex) {
-        widget.groceryService.reorderGrocery(oldIndex, newIndex);
-        setState(() {});
-      },
-      itemCount: groceries.length,
-      itemBuilder: (context, i) => _tile(groceries[i]),
-    );
+    return switch (_mode) {
+      Mode.normal => ReorderableListView.builder(
+        onReorderItem: (oldIndex, newIndex) {
+          widget.groceryService.reorderGrocery(oldIndex, newIndex);
+          setState(() {});
+        },
+        itemCount: groceries.length,
+        itemBuilder: (context, i) => _tile(groceries[i]),
+      ),
+      Mode.selection => ListView.builder(
+        itemCount: groceries.length,
+        itemBuilder: (context, i) => _tile(groceries[i]),
+      ),
+    };
   }
 
   AppBar get appBar {
